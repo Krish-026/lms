@@ -1,6 +1,8 @@
 package com.example.lms.entity;
 
 import jakarta.persistence.*;
+
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -19,19 +21,19 @@ public class Book {
     @JoinTable(name = "books_authors",
             joinColumns = {@JoinColumn(name = "book_id")},
             inverseJoinColumns = {@JoinColumn(name = "author_id")})
-    private List<Author> authors;
+    private List<Author> authors = new ArrayList<>();
 
     @ManyToMany
     @JoinTable(name = "books_categories",
     joinColumns = {@JoinColumn(name = "book_id")},
     inverseJoinColumns = {@JoinColumn(name = "category_id")})
-    private List<Category> categories;
+    private List<Category> categories = new ArrayList<>();
 
     @ManyToMany
     @JoinTable(name = "books_publishers",
     joinColumns = {@JoinColumn(name = "book_id")},
     inverseJoinColumns = {@JoinColumn(name = "publisher_id")})
-    private List<Publisher> publishers;
+    private List<Publisher> publishers = new ArrayList<>();
 
     public Book() {
 
